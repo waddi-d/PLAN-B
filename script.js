@@ -420,7 +420,7 @@ $("payment-form").addEventListener("submit", async e => {
     notice(
       "payment-message",
       data?.message ||
-      "Payment request sent. Approve the prompt on your phone. Your access activates after GovBill confirms payment."
+      "Payment request sent. Approve the prompt on your phone. Your access activates after MarzPay confirms payment."
     );
   } catch (err) {
     notice("payment-message", err.message || "Payment request failed.", true);
