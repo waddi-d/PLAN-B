@@ -1,0 +1,9 @@
+
+[functions.create-payment]
+verify_jwt = false
+
+[functions.marz-pay-webhook]
+verify_jwt = false
+
+[functions.get-movie-url]
+verify_jwt = false
