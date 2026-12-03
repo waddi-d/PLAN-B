@@ -463,3 +463,14 @@ if (db) {
 }
 
 refreshSession();
+
+const videoUrl = document.querySelector(
+  '[name="video_url"]'
+).value.trim();
+
+if (!videoUrl) {
+  alert("Please enter a movie video URL.");
+  return;
+}
+
+// Save videoUrl in your Supabase movies table.
