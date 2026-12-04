@@ -1,3 +1,5 @@
+const SUPABASE_URL = "https://gpbqnhkajuftlktttrwe.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_trDZoqscL-PiZYFc8zQVKw_IY_800at";
 
 const sbReady =
   SUPABASE_URL.startsWith("https://") &&
