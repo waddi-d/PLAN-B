@@ -965,52 +965,89 @@ $("movie-close")?.addEventListener(
 );
 
 
-/* 23. ADMIN - ADD MOVIE */
+/* 23. ADMIN ADD MOVIE */
+const movieForm = $("movie-form");
 
-$("movie-form")?.addEventListener("submit", async e => {
-  e.preventDefault();
+if (movieForm) {
+  movieForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
 
-  if (!isAdmin || !currentUser) {
-    toast("Administrator access required.");
-    return;
-  }
-
-  if (!db) {
-    toast("Supabase is not configured.");
-    return;
-  }
-
-  const form = e.currentTarget;
-  const fd = new FormData(form);
-
-  const title = String(fd.get("title") || "").trim();
-
-  const genre = String(fd.get("genre") || "").trim();
-
-  const description = String(
-    fd.get("description") || ""
-  ).trim();
-
-  const posterUrl = String(
-    fd.get("poster_url") || ""
-  ).trim();
-
-  const videoUrl = String(
-    fd.get("video_url") || ""
-  ).trim();
-
-  try {
-    if (!title) {
-      throw new Error("Enter the movie title.");
+    if (!db || !currentUser || !isAdmin) {
+      toast("Only administrators can add movies.", "error");
+      return;
     }
 
-    if (!videoUrl) {
-      throw new Error("Please enter a movie video URL.");
+    const formData = new FormData(movieForm);
+
+    const movie = {
+      title: String(formData.get("title") || "").trim(),
+      genre: String(formData.get("genre") || "").trim(),
+      description: String(formData.get("description") || "").trim(),
+      poster_url: String(formData.get("poster_url") || "").trim(),
+      video_url: String(formData.get("video_url") || "").trim(),
+      is_published: true
+    };
+
+    if (!movie.title || !movie.video_url) {
+      toast("Enter the movie title and video URL.", "error");
+      return;
     }
 
-    if (!isValidHttpUrl(videoUrl)) {
-      throw new Error("Enter a valid HTTP or HTTPS video URL.");
+    if (!isValidHttpUrl(movie.video_url)) {
+      toast("Enter a valid video URL.", "error");
+      return;
     }
 
-    if (posterUrl && !isValidHttpUrl(posterUrl)) {
-      throw new Error("E
+    const message = $("admin-message");
+
+    try {
+      if (message) message.textContent = "Saving movie...";
+
+      const { error } = await db
+        .from("movies")
+        .insert(movie);
+
+      if (error) throw error;
+
+      movieForm.reset();
+
+      if (message) message.textContent = "Movie added successfully.";
+
+      toast("Movie added successfully.", "success");
+
+      await loadMovies();
+
+    } catch (error) {
+      console.error("Add movie error:", error);
+
+      if (message) {
+        message.textContent = error.message || "Could not add movie.";
+      }
+
+      toast(error.message || "Could not add movie.", "error");
+    }
+  });
+}
+
+/* 24. CURRENT YEAR */
+if ($("year")) {
+  $("year").textContent = new Date().getFullYear();
+}
+
+/* 25. SUPABASE AUTH SESSION LISTENER */
+if (db) {
+  db.auth.onAuthStateChange((event, session) => {
+    setTimeout(() => {
+      refreshSession();
+    }, 0);
+  });
+}
+
+/* 26. START CINEMAVAULT */
+if (db) {
+  refreshSession();
+} else {
+  console.error(
+    "CinemaVault: Add your Supabase URL and anon key."
+  );
+}
