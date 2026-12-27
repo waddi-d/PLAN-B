@@ -170,23 +170,37 @@
     <div id="auth-message" class="notice hidden"></div>
   </dialog>
 
-  <dialog id="payment-dialog" class="modal">
-    <button class="modal-close" id="payment-close" aria-label="Close">×</button>
-    <span class="eyebrow">SECURE MOBILE MONEY</span>
-    <h2>Complete payment</h2>
-    <div id="selected-plan" class="selected-plan"></div>
-    <form id="payment-form">
-      <label>Payment network
-        <select name="provider" required>
-          <option value="mtn_momo_ug">MTN Mobile Money</option>
-          <option value="airtel_money_ug">Airtel Money</option>
-        </select>
-      </label>
-      <label>Mobile money number
-        <input name="phone" inputmode="tel" autocomplete="tel" placeholder="07XXXXXXXX or 2567XXXXXXXX" required>
-      </label>
-      <button class="btn btn-primary full" type="submit">Request payment</button>
-    </form>
+   
+<dialog id="payment-dialog" class="modal">
+  <button class="modal-close" id="payment-close" aria-label="Close">×</button>
+
+  <span class="eyebrow">SECURE PESAPAL CHECKOUT</span>
+  <h2>Complete your subscription</h2>
+
+  <div id="selected-plan" class="selected-plan"></div>
+
+  <div class="pesapal-payment">
+    <h3>Pay securely with Pesapal</h3>
+    <p>
+      Pay using an available mobile money network
+      or bank card through Pesapal.
+    </p>
+    <button
+      id="pesapal-pay-btn"
+      class="btn btn-primary full"
+      type="button">
+      Continue to Pesapal
+    </button>
+  </div>
+
+  <p class="fine-print">
+    Your subscription activates only after payment is
+    verified by our secure server.
+  </p>
+
+  <div id="payment-message" class="notice hidden"></div>
+</dialog>
+
     <p class="fine-print">Approve the payment prompt on your phone. Never share your mobile money PIN.</p>
     <div id="payment-message" class="notice hidden"></div>
   </dialog>
