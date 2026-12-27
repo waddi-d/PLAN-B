@@ -9,9 +9,7 @@
 /* 1. SUPABASE CONFIGURATION */
 
 const SUPABASE_URL = "https://gpbqnhkajuftlktttrwe.supabase.co";
-
-// Paste your Supabase anon/public key here.
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_ANON_KEY = "sb_publishable_trDZoqscL-PiZYFc8zQVKw_IY_800at";
 
 const sbReady =
   SUPABASE_URL.startsWith("https://") &&
