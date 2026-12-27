@@ -927,6 +927,36 @@ if (db) {
 
 }
 
+async function canWatchMovie() {
+
+    const {
+        data: { user },
+        error
+    } = await supabase.auth.getUser();
+
+    if (error || !user) {
+        return false;
+    }
+
+    const { data: profile, error: profileError } =
+        await supabase
+            .from("profiles")
+            .select("role")
+            .eq("id", user.id)
+            .single();
+
+    if (profileError || !profile) {
+        return false;
+    }
+
+    // Admin watches for free
+    if (profile.role === "admin") {
+        return true;
+    }
+
+    // Normal users must have an active subscription
+    return await checkActiveSubscription(user.id);
+}
 /* 23. START APPLICATION */
 
 refreshSession();
