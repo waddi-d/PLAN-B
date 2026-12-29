@@ -906,13 +906,15 @@ $("payment-close")?.addEventListener("click", () => {
 });
 
 
-/* 19. PESAPAL PAYMENT CHECKOUT */
+/* 19. INTESAPAY PAYMENT CHECKOUT */
 
-const pesapalPayButton = $("pesapal-pay-btn");
+const intesaPayButton = $("pesapal-pay-btn");
 
-if (pesapalPayButton) {
+if (intesaPayButton) {
 
-  pesapalPayButton.addEventListener("click", async () => {
+  intesaPayButton.textContent = "Continue to Payment";
+
+  intesaPayButton.addEventListener("click", async () => {
 
     if (!currentUser) {
       openAuth();
@@ -934,47 +936,65 @@ if (pesapalPayButton) {
     if (!planId) {
       return notice(
         "payment-message",
-        "Please select a valid package.",
+        "Select a valid subscription package.",
+        true
+      );
+    }
+
+    const phone = $("payment-phone")?.value.trim();
+
+    if (!phone) {
+      return notice(
+        "payment-message",
+        "Enter your Mobile Money phone number.",
         true
       );
     }
 
     try {
 
-      pesapalPayButton.disabled = true;
-      pesapalPayButton.textContent = "Connecting to Pesapal...";
+      intesaPayButton.disabled = true;
+      intesaPayButton.textContent = "Starting payment...";
 
       const { data, error } = await db.functions.invoke(
-        "pesapal-create-order",
+        "create-intesapay-payment",
         {
           body: {
-            plan_id: planId
+            plan_id: planId,
+            phone_number: phone
           }
         }
       );
 
       if (error) throw error;
 
-      if (!data?.redirect_url) {
+      if (!data?.success || !data?.reference) {
         throw new Error(
-          "Pesapal checkout link was not returned."
+          data?.error || "Payment request failed."
         );
       }
 
-      window.location.href = data.redirect_url;
+      notice(
+        "payment-message",
+        "Payment request created. Follow the Mobile Money payment instructions."
+      );
+
+      currentPaymentReference = data.reference;
 
     } catch (err) {
 
-      console.error("Pesapal checkout error:", err);
+      console.error("IntesaPay error:", err);
 
       notice(
         "payment-message",
-        err.message || "Could not start payment.",
+        err.message || "Unable to start payment.",
         true
       );
 
-      pesapalPayButton.disabled = false;
-      pesapalPayButton.textContent = "Continue to Payment";
+    } finally {
+
+      intesaPayButton.disabled = false;
+      intesaPayButton.textContent = "Continue to Payment";
 
     }
 
