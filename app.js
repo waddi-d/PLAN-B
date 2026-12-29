@@ -974,3 +974,255 @@ try {
 });
 
 }
+
+/* 20. MOVIE SEARCH AND DIALOG */
+
+$("movie-search")?.addEventListener(
+"input",
+renderMovies
+);
+
+$("movie-close")?.addEventListener(
+"click",
+() => movieDialog?.close()
+);
+
+/* 21. ADMIN - ADD MOVIE */
+
+$("movie-form")?.addEventListener("submit", async e => {
+
+e.preventDefault();
+
+if (!isAdmin || !currentUser) {
+return toast("Admin access required.");
+}
+
+if (!db) {
+return toast("Supabase is not configured.");
+}
+
+const form = e.currentTarget;
+const fd = new FormData(form);
+
+const title = String(fd.get("title") || "").trim();
+
+const genre = normalizeGenre(
+fd.get("genre")
+);
+
+const description = String(
+fd.get("description") || ""
+).trim();
+
+const posterUrl = String(
+fd.get("poster_url") || ""
+).trim();
+
+const videoUrl = String(
+fd.get("video_url") || ""
+)
+.trim();
+
+try {
+
+if (!title) {  
+  throw new Error("Enter the movie title.");  
+}  
+
+if (!fd.get("genre")) {  
+  throw new Error("Choose a movie genre.");  
+}  
+
+if (!videoUrl) {  
+  throw new Error("Please enter a movie video URL.");  
+}  
+
+if (!isValidHttpUrl(videoUrl)) {  
+  throw new Error(  
+    "Enter a valid HTTP or HTTPS video URL."  
+  );  
+}  
+
+if (posterUrl && !isValidHttpUrl(posterUrl)) {  
+  throw new Error(  
+    "Enter a valid poster image URL."  
+  );  
+}  
+
+notice("admin-message", "Saving movie...");  
+
+const { error } = await db  
+  .from("movies")  
+  .insert({  
+    title,  
+    genre,  
+    description: description || null,  
+    poster_url: posterUrl || null,  
+    video_url: videoUrl,  
+    is_published: true  
+  });  
+
+if (error) throw error;  
+
+form.reset();  
+
+notice(  
+  "admin-message",  
+  "Movie saved and published successfully!"  
+);  
+
+await loadMovies();
+
+} catch (err) {
+
+console.error("Movie save error:", err);  
+
+notice(  
+  "admin-message",  
+  err.message || "Could not save movie.",  
+  true  
+);
+
+}
+
+});
+
+/* 22. ADMIN MOVIE ACCESS CHECK */
+
+async function canWatchMovie() {
+
+if (!currentUser || !db) {
+return false;
+}
+
+if (isAdmin) {
+return true;
+}
+
+await refreshAccess();
+
+return hasAccess;
+}
+
+/* 23. PAYMENT RETURN HANDLING */
+
+async function handlePaymentReturn() {
+
+const params = new URLSearchParams(
+window.location.search
+);
+
+const trackingId = params.get("OrderTrackingId");
+const paymentReturn = params.get("payment");
+
+if (!trackingId && paymentReturn !== "return") {
+return;
+}
+
+if (!currentUser || !db) {
+toast("Sign in to check your payment status.");
+return;
+}
+
+if (trackingId) {
+
+try {  
+
+  toast("Checking your payment status...");  
+
+  const { data, error } = await db.functions.invoke(  
+    "pesapal-verify-payment",  
+    {  
+      body: {  
+        order_tracking_id: trackingId  
+      }  
+    }  
+  );  
+
+  if (error) throw error;  
+
+  if (data?.status === "completed") {  
+
+    await refreshAccess();  
+
+    toast(  
+      "Payment confirmed! Your package is active."  
+    );  
+
+  } else if (data?.status === "failed") {  
+
+    toast("Payment failed. Please try again.");  
+
+  } else {  
+
+    toast(  
+      "Payment is still being processed. Check again shortly."  
+    );  
+
+  }  
+
+} catch (err) {  
+
+  console.error(  
+    "Payment verification error:",  
+    err  
+  );  
+
+  toast(  
+    "Could not verify payment yet. Please try again."  
+  );  
+
+}
+
+} else {
+
+toast(  
+  "Payment return received. Your payment is awaiting confirmation."  
+);
+
+}
+
+window.history.replaceState(
+{},
+document.title,
+window.location.pathname
+);
+}
+
+/* 24. CURRENT YEAR */
+
+if ($("year")) {
+$("year").textContent = new Date().getFullYear();
+}
+
+/* 25. SUPABASE AUTH SESSION LISTENER */
+
+if (db) {
+
+db.auth.onAuthStateChange(() => {
+
+setTimeout(async () => {  
+
+  await refreshSession();  
+
+  await handlePaymentReturn();  
+
+}, 0);
+
+});
+
+}
+
+/* 26. START APPLICATION */
+
+async function startApp() {
+
+setupGenreSystem();
+
+await refreshSession();
+
+await handlePaymentReturn();
+
+}
+
+startApp();
