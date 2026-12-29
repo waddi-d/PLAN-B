@@ -13,9 +13,8 @@
 // These values must be defined before this file,
 // either in config.js or above this section.
 
-const sbReady =
-  typeof SUPABASE_URL !== "undefined" &&
-  typeof SUPABASE_ANON_KEY !== "undefined" &&
+const SUPABASE_URL = "https://gpbqnhkajuftlktttrwe.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_trDZoqscL-PiZYFc8zQVKw_IY_800at";&&
   SUPABASE_URL.startsWith("https://") &&
   !SUPABASE_URL.includes("YOUR_") &&
   !SUPABASE_ANON_KEY.includes("YOUR_");
