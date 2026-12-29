@@ -5,6 +5,487 @@
    THEME: BLACK + LIME GREEN
 ===================================================== */
 
+/* =========================================
+   WADDI PRO CINEMA
+   NEW FULL-SCREEN MOVIE DETAILS DESIGN
+========================================= */
+
+/* FULL SCREEN DIALOG */
+
+.movie-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+
+  margin: auto;
+  padding: 0;
+
+  border: none;
+  border-radius: 0;
+
+  background: #09090D;
+  color: #F7F7FA;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.movie-dialog::backdrop {
+  background: #000;
+}
+
+.movie-dialog .movie-dialog-content {
+  position: relative;
+
+  width: 100%;
+  min-height: 100%;
+
+  padding: 0;
+
+  background: #09090D;
+}
+
+/* CLOSE BUTTON */
+
+.movie-dialog .dialog-close {
+  position: fixed;
+
+  top: 18px;
+  right: 18px;
+
+  width: 46px;
+  height: 46px;
+
+  display: grid;
+  place-items: center;
+
+  z-index: 100;
+
+  background: #17171D;
+  border: 1px solid #ffffff35;
+  border-radius: 12px;
+
+  color: white;
+  font-size: 27px;
+}
+
+.movie-dialog .dialog-close:hover {
+  background: var(--accent);
+  color: #10150b;
+}
+
+/* DETAILS PAGE */
+
+.cinema-detail-page {
+  width: 100%;
+  max-width: 1100px;
+
+  margin: 0 auto;
+  padding: 75px 25px 60px;
+}
+
+/* MOVIE POSTER */
+
+.cinema-preview {
+  width: 100%;
+
+  height: clamp(260px, 55vh, 520px);
+
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #282331,
+      #111018
+    );
+
+  border: 1px solid #ffffff12;
+}
+
+.detail-poster-image {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: inherit;
+}
+
+.detail-poster-placeholder {
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+  place-items: center;
+
+  color: var(--accent);
+
+  font-size: 45px;
+  font-weight: 800;
+}
+
+.cinema-poster-overlay {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      0deg,
+      #000a,
+      transparent 55%
+    );
+
+  pointer-events: none;
+}
+
+/* RED PLAY BUTTON */
+
+.cinema-play-button {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+
+  width: 105px;
+  height: 105px;
+
+  display: grid;
+  place-items: center;
+
+  padding-left: 7px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: #e5222a;
+  color: white;
+
+  font-size: 42px;
+
+  box-shadow:
+    0 10px 40px #0008,
+    0 0 35px #e5222a35;
+
+  transition: .25s;
+}
+
+.cinema-play-button:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: #ff3038;
+}
+
+.cinema-locked {
+  position: absolute;
+
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  background: #0008;
+}
+
+.cinema-locked span {
+  background: #17171d;
+  border: 1px solid var(--accent);
+
+  color: var(--accent);
+
+  padding: 13px 18px;
+
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* MOVIE INFORMATION */
+
+.cinema-information {
+  padding: 32px 0 20px;
+}
+
+.cinema-genre {
+  display: inline-block;
+
+  color: var(--accent);
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  margin-bottom: 12px;
+}
+
+.cinema-movie-title {
+  font-size: clamp(27px, 5vw, 42px);
+  line-height: 1.15;
+
+  font-weight: 800;
+
+  margin: 0 0 16px;
+
+  letter-spacing: -1px;
+}
+
+.cinema-description {
+  color: var(--muted);
+
+  font-size: 15px;
+  line-height: 1.8;
+
+  max-width: 750px;
+
+  margin-bottom: 25px;
+}
+
+/* ACTION BUTTONS */
+
+.cinema-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin: 25px 0;
+}
+
+.cinema-watch-button {
+  min-height: 55px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 14px 24px;
+
+  background: var(--accent);
+  color: #10150b;
+
+  border: none;
+  border-radius: 13px;
+
+  font-size: 15px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  text-decoration: none;
+
+  transition: .2s;
+}
+
+.cinema-watch-button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.cinema-action-button {
+  min-height: 48px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 12px 17px;
+
+  background: transparent;
+
+  border: 1px solid #ffffff30;
+  border-radius: 12px;
+
+  color: white;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: .2s;
+}
+
+.cinema-action-button:hover,
+.cinema-action-button.saved {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* GENRE TAG */
+
+.cinema-extra-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  margin-top: 30px;
+
+  font-size: 13px;
+}
+
+.cinema-extra-info > span:first-child {
+  font-weight: 800;
+}
+
+.cinema-tag {
+  padding: 9px 17px;
+
+  border: 1px solid #ffffff25;
+  border-radius: 30px;
+
+  color: var(--muted);
+  background: #ffffff08;
+}
+
+.cinema-access-message {
+  margin-top: 20px;
+
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* VIDEO PLAYER */
+
+.cinema-video-area {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.cinema-player-heading {
+  color: var(--accent);
+
+  font-size: 12px;
+  font-weight: 800;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 15px;
+}
+
+.cinema-player {
+  width: 100%;
+
+  aspect-ratio: 16 / 9;
+
+  background: #000;
+}
+
+.cinema-player iframe {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  border: none;
+}
+
+.cinema-video {
+  display: block;
+
+  width: 100%;
+  max-height: 75vh;
+
+  background: #000;
+
+  border-radius: 14px;
+}
+
+.cinema-loading {
+  padding: 30px;
+
+  text-align: center;
+
+  color: var(--accent);
+  font-size: 14px;
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 600px) {
+
+  .movie-dialog {
+    width: 100%;
+    height: 100%;
+  }
+
+  .cinema-detail-page {
+    padding: 75px 18px 35px;
+  }
+
+  .cinema-preview {
+    height: 270px;
+    border-radius: 12px;
+  }
+
+  .cinema-play-button {
+    width: 85px;
+    height: 85px;
+    font-size: 34px;
+  }
+
+  .cinema-information {
+    padding-top: 25px;
+  }
+
+  .cinema-movie-title {
+    font-size: 29px;
+  }
+
+  .cinema-description {
+    font-size: 14px;
+  }
+
+  .cinema-actions {
+    gap: 9px;
+  }
+
+  .cinema-watch-button {
+    width: 100%;
+    min-height: 57px;
+  }
+
+  .cinema-action-button {
+    flex: 1;
+    min-width: 105px;
+    padding: 12px 9px;
+  }
+
+  .movie-dialog .dialog-close {
+    top: 12px;
+    right: 12px;
+
+    width: 42px;
+    height: 42px;
+  }
+
+  .cinema-player {
+    aspect-ratio: 16 / 9;
+  }
+
+  .cinema-video {
+    max-height: 55vh;
+  }
+
+}
+
+
+
 /* 1. GLOBAL COLORS */
 
 :root {
