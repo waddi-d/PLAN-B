@@ -878,81 +878,103 @@ $("payment-close")?.addEventListener("click", () => {
 paymentDialog?.close();
 });
 
-/* 19. PESAPAL PAYMENT CHECKOUT */
 
-const pesapalPayButton = $("pesapal-pay-btn");
+/* 19. INTESAPAY PAYMENT CHECKOUT */
 
-if (pesapalPayButton) {
+const intesaPayButton = $("pesapal-pay-btn");
 
-pesapalPayButton.addEventListener("click", async () => {
+if (intesaPayButton) {
 
-if (!currentUser) {  
-  openAuth();  
-  return;  
-}  
+  intesaPayButton.textContent = "Continue to Payment";
 
-if (!db) {  
-  return notice(  
-    "payment-message",  
-    "Supabase is not configured.",  
-    true  
-  );  
-}  
+  intesaPayButton.addEventListener("click", async () => {
 
-const planId = Object.keys(plans).find(  
-  key => plans[key] === currentPlan  
-);  
+    if (!currentUser) {
+      openAuth();
+      return;
+    }
 
-if (!planId) {  
-  return notice(  
-    "payment-message",  
-    "Please select a valid package.",  
-    true  
-  );  
-}  
+    if (!db) {
+      return notice(
+        "payment-message",
+        "Supabase is not configured.",
+        true
+      );
+    }
 
-try {  
+    const planId = Object.keys(plans).find(
+      key => plans[key] === currentPlan
+    );
 
-  pesapalPayButton.disabled = true;  
-  pesapalPayButton.textContent = "Connecting to Pesapal...";  
+    if (!planId) {
+      return notice(
+        "payment-message",
+        "Select a valid subscription package.",
+        true
+      );
+    }
 
-  const { data, error } = await db.functions.invoke(  
-    "pesapal-create-order",  
-    {  
-      body: {  
-        plan_id: planId  
-      }  
-    }  
-  );  
+    const phone = $("payment-phone")?.value.trim();
 
-  if (error) throw error;  
+    if (!phone) {
+      return notice(
+        "payment-message",
+        "Enter your Mobile Money phone number.",
+        true
+      );
+    }
 
-  if (!data?.redirect_url) {  
-    throw new Error(  
-      "Pesapal checkout link was not returned."  
-    );  
-  }  
+    try {
 
-  window.location.href = data.redirect_url;  
+      intesaPayButton.disabled = true;
+      intesaPayButton.textContent = "Starting payment...";
 
-} catch (err) {  
+      const { data, error } = await db.functions.invoke(
+        "create-intesapay-payment",
+        {
+          body: {
+            plan_id: planId,
+            phone_number: phone
+          }
+        }
+      );
 
-  console.error("Pesapal checkout error:", err);  
+      if (error) throw error;
 
-  notice(  
-    "payment-message",  
-    err.message || "Could not start payment.",  
-    true  
-  );  
+      if (!data?.success || !data?.reference) {
+        throw new Error(
+          data?.error || "Payment request failed."
+        );
+      }
 
-  pesapalPayButton.disabled = false;  
-  pesapalPayButton.textContent = "Continue to Payment";  
+      notice(
+        "payment-message",
+        "Payment request created. Follow the Mobile Money payment instructions."
+      );
+
+      currentPaymentReference = data.reference;
+
+    } catch (err) {
+
+      console.error("IntesaPay error:", err);
+
+      notice(
+        "payment-message",
+        err.message || "Unable to start payment.",
+        true
+      );
+
+    } finally {
+
+      intesaPayButton.disabled = false;
+      intesaPayButton.textContent = "Continue to Payment";
+
+    }
+
+  });
 
 }
 
-});
-
-}
 
 /* 20. MOVIE SEARCH AND DIALOG */
 
