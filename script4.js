@@ -62,9 +62,9 @@ const plans = {
    ===================================================== */
 
 const MOVIE_GENRES = [
-  "Action", "Adventure", "Comedy", "Drama", "Horror",
-  "Romance", "Sci-Fi", "Thriller", "Animation",
-  "Documentary", "Other"
+  "Action", "Adventure",
+  "Romance", "Sci-Fi",
+  "Series", "Other"
 ];
 
 let selectedGenre = "All";
@@ -77,8 +77,7 @@ function normalizeGenre(value) {
     "sci fi": "Sci-Fi",
     "sci-fi": "Sci-Fi",
     "romantic": "Romance",
-    "cartoon": "Animation",
-    "documentaries": "Documentary"
+    
   };
 
   if (aliases[genre]) return aliases[genre];
