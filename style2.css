@@ -5,6 +5,29 @@
    THEME: BLACK + LIME GREEN
 ===================================================== */
 
+/* HIDE SUBSCRIPTION PACKAGES INITIALLY */
+.plans-section[hidden] {
+  display: none !important;
+}
+
+.plans-section {
+  display: block;
+  padding: 50px 0;
+  animation: plansAppear 0.3s ease;
+}
+
+@keyframes plansAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* =========================================
    WADDI PRO CINEMA
    NEW FULL-SCREEN MOVIE DETAILS DESIGN
