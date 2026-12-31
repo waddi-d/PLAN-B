@@ -56,7 +56,27 @@ const plans = {
   one_week: { name: "1 Week", amount: 3000, duration: 7 }
 };
 
+/* =========================================
+   VIEW PACKAGES BUTTON
+========================================= */
 
+const viewPackagesBtn = document.getElementById("view-packages-btn");
+const plansSection = document.getElementById("plans");
+
+if (viewPackagesBtn && plansSection) {
+
+  viewPackagesBtn.addEventListener("click", () => {
+
+    plansSection.hidden = false;
+
+    plansSection.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  });
+
+}
 /* =====================================================
    SECTION 4: MOVIE GENRES
    ===================================================== */
